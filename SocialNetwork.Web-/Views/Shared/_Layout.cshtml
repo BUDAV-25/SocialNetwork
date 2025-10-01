@@ -1,0 +1,191 @@
+﻿@using SocialNetwork.Web.Middlewares;
+@using SocialNetwork.Application.Dtos.dbo;
+@using SocialNetwork.Application.Response;
+@using SocialNetwork.Application.Helpers.web;
+@inject IHttpContextAccessor httpContext
+@{
+    var usuarios = httpContext.HttpContext.Session.Get<AuthenticationResponse>("usuario");
+    var isAdmin = usuarios != null ? usuarios.Roles.Any(r => r == "Admin") : false;
+    var isBasic = usuarios != null ? usuarios.Roles.Any(r => r == "Basic") : false;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Grimmbook</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SocialNetwork.Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+        }
+
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            height: 100vh;
+            width: 260px;
+            backdrop-filter: blur(10px);
+            background-color: rgba(33, 37, 41, 0.9);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            padding: 10px 15px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .content {
+            margin-left: 260px;
+            flex-grow: 1;
+            padding: 1.5rem;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .btn-logout {
+            background: linear-gradient(45deg, #dc3545, #b52a37);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: background 0.3s;
+        }
+        #logo{
+            width: 100%;
+        }
+
+        .btn-logout:hover {
+            background: linear-gradient(45deg, #b52a37, #dc3545);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column">
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="text-white p-3 d-flex flex-column">
+            <div class="text-center mb-4">
+                <img src="~/images/logo/logo.png" id="logo" alt="Logo" class="img-fluid mb-2" />
+                <div class="navbar-brand text-white">Grimmbook</div>
+            </div>
+
+            <ul class="nav flex-column">
+                @if (usuarios != null)
+                {
+                    @if (isAdmin)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Usuarios" asp-action="Index">
+                                <i class="bi bi-person-gear"></i> Usuarios
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Publicaciones" asp-action="Index">
+                                <i class="bi bi-journal-text"></i> Publicaciones
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Amigos" asp-action="LookFriends">
+                                <i class="bi bi-people-fill"></i> Amigos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Comentarios" asp-action="Index">
+                                <i class="bi bi-chat-dots"></i> Comentarios
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Notificaciones" asp-action="Index">
+                                <i class="bi bi-bell"></i> Notificaciones
+                            </a>
+                        </li>
+                    }
+                    else if (isBasic)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Publicaciones" asp-action="Index">
+                                <i class="bi bi-house"></i> Publicaciones
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Amigos" asp-action="FindFriends">
+                                <i class="bi bi-people-fill"></i> Amigos
+                            </a>
+                        </li>
+                    }
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Perfil" asp-action="GoToProfile">
+                            <i class="bi bi-person-circle"></i> @usuarios.UserName
+                        </a>
+                    </li>
+
+                    <!-- Configuración colapsable -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#configCollapse" role="button">
+                            <span><i class="bi bi-gear"></i> Configuración</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </a>
+                        <div class="collapse" id="configCollapse">
+                            <ul class="nav flex-column ps-3">
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Perfil" asp-action="EditProfile">Editar Perfil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Usuarios" asp-action="ForgotPassword">Cambiar Contraseña</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="nav-item text-center mt-4">
+                        <a class="btn btn-logout text-white" asp-controller="Usuarios" asp-action="LogOut">
+                            <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Usuarios" asp-action="Home">Inicio</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <!-- Main content -->
+        <div class="content">
+            <div class="container-fluid">
+                <main role="main" class="bg-white p-4 rounded shadow-sm">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

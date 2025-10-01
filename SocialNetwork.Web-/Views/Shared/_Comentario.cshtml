@@ -1,0 +1,24 @@
+﻿@model SocialNetwork.Persistance.Models.ComentariosModels
+
+<div class="d-flex align-items-center mb-1">
+    @if (!string.IsNullOrEmpty(Model.Foto))
+    {
+        <img src="@Model.Foto" class="rounded-circle me-2" alt="Foto comentario" width="30" height="30" />
+    }
+    <strong>@Model.UserName</strong>
+    <small class="text-muted ms-2" style="font-size: 0.8rem;">@Model.FechaComentario</small>
+</div>
+<p class="mb-2">@Model.Contenido</p>
+
+<button class="btn btn-link p-0" type="button" data-bs-toggle="collapse" data-bs-target="#reply-@Model.ComentarioID">
+    Responder
+</button>
+
+<div class="collapse" id="reply-@Model.ComentarioID">
+    <form asp-controller="Comentarios" asp-action="CommentInPost" method="post" class="d-flex mt-2">
+        <input type="hidden" name="PublicacionID" value="@Model.PublicacionID" />
+        <input type="hidden" name="ComentarioPadreID" value="@Model.ComentarioID" />
+        <input type="text" name="Contenido" class="form-control form-control-sm me-2" placeholder="Escribe tu réplica..." required />
+        <button type="submit" class="btn btn-outline-primary btn-sm">Enviar</button>
+    </form>
+</div>

@@ -1,0 +1,54 @@
+﻿@model SocialNetwork.Application.Dtos.Entities.PublicacionesDto
+
+@{
+    ViewData["Title"] = "Crear publicación";
+}
+
+<div class="container my-5">
+    <div class="p-5 rounded-4 shadow-sm border" style="background-color: #3c4a5a; color: #f0f2f5;">
+        <h2 class="text-center mb-4 fw-bold" style="color: #a0d2eb;">
+            ✍️ Crea una nueva publicación
+        </h2>
+
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="PublicacionID" />
+
+            <!-- Contenido -->
+            <div class="mb-4">
+                <label asp-for="Contenido" class="form-label fw-semibold">Contenido</label>
+                <textarea asp-for="Contenido" class="form-control form-control-lg shadow-sm" rows="4" placeholder="¿Qué estás pensando?" style="background-color: #2a2f3d; color: #f0f2f5; border: 1px solid #4b6584;"></textarea>
+                <span asp-validation-for="Contenido" class="text-danger small"></span>
+            </div>
+
+            <!-- Imagen -->
+            <div class="mb-4">
+                <label asp-for="File" class="form-label fw-semibold">Subir imagen</label>
+                <input asp-for="File" type="file" class="form-control shadow-sm" style="background-color: #2a2f3d; color: #f0f2f5; border: 1px solid #4b6584;" />
+                <span asp-validation-for="File" class="text-danger small"></span>
+            </div>
+
+            <!-- Video -->
+            <div class="mb-4">
+                <label asp-for="Video" class="form-label fw-semibold">Enlace de YouTube (opcional)</label>
+                <input asp-for="Video" class="form-control shadow-sm" placeholder="https://youtube.com/..." style="background-color: #2a2f3d; color: #f0f2f5; border: 1px solid #4b6584;" />
+                <span asp-validation-for="Video" class="text-danger small"></span>
+            </div>
+
+            <!-- Botones -->
+            <div class="d-flex justify-content-center gap-3">
+                <button type="submit" class="btn btn-outline-success btn-lg px-4 shadow">
+                    <i class="bi bi-send-fill me-1"></i> Publicar
+                </button>
+
+                <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4 shadow">
+                    <i class="bi bi-arrow-left me-1"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

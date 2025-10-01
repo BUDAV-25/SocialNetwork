@@ -1,0 +1,60 @@
+﻿@model SocialNetwork.Application.Model.ViewModel.PublicacionesViewModel
+@{
+    ViewData["Title"] = "Editar Publicación";
+}
+
+<div class="container my-5">
+    <div class="card shadow-sm border-0 rounded-4" style="background-color: #3c4a5a; color: #f0f2f5;">
+        <div class="card-header text-center py-3" style="background: linear-gradient(90deg, #0f2027, #203a43, #2c5364); color: #f5f7fa;">
+            <h2 class="mb-0">Editar Publicación</h2>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Edit" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" name="PublicacionID" value="@Model.PublicacionID" />
+                <input type="hidden" name="UsuarioID" value="UsuarioID" />
+
+                <!-- Contenido -->
+                <div class="mb-4">
+                    <label asp-for="Contenido" class="form-label fw-semibold">Contenido</label>
+                    <textarea asp-for="Contenido" class="form-control form-control-lg" rows="4" placeholder="Escribe aquí el contenido de la publicación" style="background-color: #2a2f3d; color: #f0f2f5; border: 1px solid #4b6584;"></textarea>
+                    <span asp-validation-for="Contenido" class="text-danger small"></span>
+                </div>
+
+                <!-- Imagen -->
+                <div class="mb-4">
+                    <label asp-for="File" class="form-label fw-semibold">Foto de perfil</label>
+                    <input asp-for="File" type="file" class="form-control" style="background-color: #2a2f3d; color: #f0f2f5; border: 1px solid #4b6584;" />
+                    <span asp-validation-for="File" class="text-danger small"></span>
+                </div>
+
+                <input type="hidden" asp-for="Imagen" value="@Model.Imagen" />
+
+                <!-- Video -->
+                <div class="mb-4">
+                    <label asp-for="Video" class="form-label fw-semibold">Video (opcional)</label>
+                    <input asp-for="Video" class="form-control" placeholder="Enlace del video (URL)" style="background-color: #2a2f3d; color: #f0f2f5; border: 1px solid #4b6584;" />
+                    <span asp-validation-for="Video" class="text-danger small"></span>
+                </div>
+
+                <!-- Botón para guardar cambios -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-outline-success btn-lg px-4 shadow">
+                        <i class="bi bi-check-circle me-2"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Enlace para volver al listado -->
+    <div class="text-center mt-4">
+        <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-arrow-left me-1"></i> Volver al listado
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

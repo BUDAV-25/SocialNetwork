@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Bienvenido";
+}
+
+<!-- Fondo general oscuro y sin scroll -->
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1c1f26, #2a2f3d); /* Fondo más oscuro y suave */
+        color: #f0f0f0;
+    }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg p-5 rounded text-center" style="max-width: 500px; width: 100%; background-color: #1e222a; color: #f0f0f0;">
+        <img src="~/images/logo/logo.png" id="logo" alt="Logo" class="img-fluid mb-3" />
+
+        <h1 class="mb-4" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+            Bienvenido a Grimmbook
+        </h1>
+        <p class="lead mb-4" style="color: #ccc;">Inicie sesión o regístrese para continuar</p>
+
+        <div class="d-flex justify-content-center gap-4 mb-4">
+            <a asp-controller="Usuarios" asp-action="Index" class="btn btn-outline-light btn-lg px-5 py-3" style="font-size: 1.2rem;">
+                Iniciar Sesión
+            </a>
+            <a asp-controller="Usuarios" asp-action="Register" class="btn btn-outline-info btn-lg px-5 py-3" style="font-size: 1.2rem;">
+                Registrarse
+            </a>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="mb-4">
+            <p style="color: #bbb;">También puedes seguirnos en:</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#" title="Facebook" class="btn btn-outline-light rounded-circle p-2">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" title="Twitter" class="btn btn-outline-light rounded-circle p-2">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" title="Instagram" class="btn btn-outline-light rounded-circle p-2">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mensaje adicional -->
+        <div class="mt-3 p-3 rounded" style="background-color: #2e3440; color: #cfd8dc;">
+            ¡Descubre nuevas conexiones y comparte tus mejores momentos en nuestra comunidad!
+        </div>
+    </div>
+</div>
+
+<!-- Estilos adicionales -->
+<style>
+    .card {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn {
+        font-weight: bold;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+    }
+
+    #logo {
+        width: 100%;
+        max-height: 150px;
+        object-fit: contain;
+    }
+</style>
+
+<!-- FontAwesome para iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnH2N2UG8UoX6R9G2vX1ezx8eF0lf6GpFzj6G8v1+1YpW+1bJ3K8wLhT2B1VChHf9U7Ez+3HA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
